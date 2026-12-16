@@ -88,3 +88,20 @@ The script will find and remove all related scripts, launch agents, and logs.
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+<!-- audit-2026-12-16:start -->
+## 🔎 Состояние репозитория (аудит 16.12.2026)
+
+| Параметр | Значение |
+|---|---|
+| Статус | Рабочая утилита (публичная): автоматическое резервное копирование «Документов» и «Загрузок» на внешний диск в macOS при подключении (launchd), полный и инкрементальный режимы |
+| Стек | Shell (4) |
+| Объём | 9 файлов, ~590 строк кода |
+| CI | GitHub Actions не настроены. |
+
+### Известные проблемы и рекомендации
+
+- ShellCheck: `ls | grep` в `install.sh`/`uninstall.sh` (SC2010) ломается на именах с пробелами и спецсимволами — лучше glob или `find`; `local var=$(...)` маскирует код возврата (SC2155) в `scripts/full-backup/backup.sh`.
+- На GitHub нет тегов (topics).
+
+<!-- audit-2026-12-16:end -->
