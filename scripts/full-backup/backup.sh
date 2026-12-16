@@ -44,7 +44,8 @@ NC='\033[0m'
 log_message() {
     local level="$1"
     local message="$2"
-    local timestamp=$(date "+%Y-%m-%d %H:%M:%S")
+    local timestamp
+    timestamp=$(date "+%Y-%m-%d %H:%M:%S")
     
     if [ "$ENABLE_LOGGING" = true ]; then
         echo "[$timestamp] [$level] $message" >> "$LOG_FILE"
@@ -164,7 +165,8 @@ main() {
     create_backup_structure
     
     local errors=0
-    local start_time=$(date +%s)
+    local start_time
+    start_time=$(date +%s)
     
     perform_backup "$SOURCE_DOCUMENTS" "$BACKUP_DEST/Documents" "Documents" || ((errors++))
     perform_backup "$SOURCE_DOWNLOADS" "$BACKUP_DEST/Downloads" "Downloads" || ((errors++))
@@ -172,9 +174,13 @@ main() {
     create_backup_info
     cleanup_old_backups
     
-    local end_time=$(date +%s)
-    local duration=$((end_time - start_time))
-    local backup_size=$(du -sh "$BACKUP_DEST" 2>/dev/null | cut -f1)
+    local end_time
+    
+    end_time=$(date +%s)
+    local duration
+    duration=$((end_time - start_time))
+    local backup_size
+    backup_size=$(du -sh "$BACKUP_DEST" 2>/dev/null | cut -f1)
     
     echo ""
     echo "=============================================="

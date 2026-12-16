@@ -18,7 +18,7 @@ NC='\033[0m'
 
 # Find all backup-related LaunchAgents
 echo -e "${BLUE}Finding installed backup agents...${NC}"
-AGENTS=$(ls ~/Library/LaunchAgents/ 2>/dev/null | grep "com.autobackup")
+AGENTS=$(find ~/Library/LaunchAgents -maxdepth 1 -name "*com.autobackup*" -exec basename {} \; 2>/dev/null)
 
 if [ -z "$AGENTS" ]; then
     echo -e "${YELLOW}No backup agents found.${NC}"
@@ -43,7 +43,7 @@ fi
 # Find backup scripts
 echo ""
 echo -e "${BLUE}Finding backup scripts...${NC}"
-SCRIPTS=$(ls ~/Scripts/ 2>/dev/null | grep "backup_to_")
+SCRIPTS=$(find ~/Scripts -maxdepth 1 -name "*backup_to_*" -exec basename {} \; 2>/dev/null)
 
 if [ -z "$SCRIPTS" ]; then
     echo -e "${YELLOW}No backup scripts found.${NC}"

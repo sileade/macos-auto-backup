@@ -35,7 +35,9 @@ fi
 # Ask for disk name
 echo ""
 echo -e "${BLUE}Available disks:${NC}"
-ls /Volumes/ | grep -v "Macintosh HD" | while read disk; do
+for vol in /Volumes/*; do
+    disk=$(basename "$vol")
+    [ "$disk" = "Macintosh HD" ] && continue
     echo "  - $disk"
 done
 echo ""
